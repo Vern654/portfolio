@@ -329,6 +329,80 @@
       background: #000;
     }
 
+    /* Video Grid & Lightbox */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79, 156, 255, 0.45);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .video-card.featured {
+      border-color: rgba(61, 220, 132, 0.35);
+    }
+    .video-card .thumb-wrap {
+      aspect-ratio: 16 / 9;
+    }
+    .video-card .play-circle {
+      width: 52px;
+      height: 52px;
+      font-size: 20px;
+      background: rgba(79, 156, 255, 0.92);
+      color: #06101e;
+      box-shadow: 0 8px 24px rgba(79, 156, 255, 0.45);
+    }
+    .video-card.featured .play-circle {
+      background: rgba(61, 220, 132, 0.92);
+      color: #06140c;
+      box-shadow: 0 8px 24px rgba(61, 220, 132, 0.45);
+    }
+    .video-meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .video-meta h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .video-meta p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .video-frame {
+      width: min(960px, 94vw);
+      max-height: 82vh;
+      background: #000;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-frame video {
+      width: 100%;
+      max-height: 80vh;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+
     footer {
       margin-top: 56px;
       padding-top: 22px;
@@ -430,6 +504,73 @@
     </div>
 
     <div class="section-title">
+      <h2>2D / 3D / AI Motion &amp; UA Video Creatives</h2>
+      <span>Featured standalone creative + project video compilations</span>
+    </div>
+
+    <div class="video-grid">
+      <article class="video-card featured" onclick="openVideo('RR — Featured UA Creative', 'videos/RR.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_RR.webp" alt="RR Featured Video Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Featured · 0:14</span>
+        </div>
+        <div class="video-meta">
+          <h3>RR — Featured Creative</h3>
+          <p>Standalone UA motion creative (1:1 Square)</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('GHM — Project Video Compilation', 'videos/GHM.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_GHM.webp" alt="GHM Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:39</span>
+        </div>
+        <div class="video-meta">
+          <h3>GHM — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('GC — Project Video Compilation', 'videos/GC.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_GC.webp" alt="GC Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:55</span>
+        </div>
+        <div class="video-meta">
+          <h3>GC — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('FT — Project Video Compilation', 'videos/FT.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_FT.webp" alt="FT Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:04</span>
+        </div>
+        <div class="video-meta">
+          <h3>FT — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('ZC — Project Video Compilation', 'videos/ZC.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_ZC.webp" alt="ZC Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 0:50</span>
+        </div>
+        <div class="video-meta">
+          <h3>ZC — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">
       <h2>Core Stack &amp; Workflow</h2>
       <span>Technical Art + Playable Engineering + AI Pipelines</span>
     </div>
@@ -479,6 +620,20 @@
     </div>
   </div>
 
+  <!-- Video Lightbox Modal -->
+  <div id="videoModal" class="modal" onclick="if(event.target===this) closeVideo()">
+    <div class="modal-bar">
+      <div id="videoTitle" class="modal-title">Video Creative</div>
+      <div class="modal-controls">
+        <a id="btnVideoNewTab" class="btn" href="#" target="_blank" rel="noopener">↗ Open Direct</a>
+        <button class="btn" onclick="closeVideo()">✕ Close</button>
+      </div>
+    </div>
+    <div class="video-frame">
+      <video id="videoPlayer" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
   <script>
     const modal = document.getElementById('modal');
     const frame = document.getElementById('playableFrame');
@@ -487,6 +642,11 @@
     const btnPortrait = document.getElementById('btnPortrait');
     const btnLandscape = document.getElementById('btnLandscape');
     const btnNewTab = document.getElementById('btnNewTab');
+
+    const videoModal = document.getElementById('videoModal');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoTitle = document.getElementById('videoTitle');
+    const btnVideoNewTab = document.getElementById('btnVideoNewTab');
 
     function setMode(mode) {
       deviceFrame.classList.remove('portrait', 'landscape');
@@ -510,8 +670,28 @@
       document.body.style.overflow = '';
     }
 
+    function openVideo(title, url) {
+      videoTitle.textContent = title;
+      btnVideoNewTab.href = url;
+      videoPlayer.src = url;
+      videoModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      videoPlayer.play().catch(function() {});
+    }
+
+    function closeVideo() {
+      videoModal.classList.remove('open');
+      videoPlayer.pause();
+      videoPlayer.removeAttribute('src');
+      videoPlayer.load();
+      document.body.style.overflow = '';
+    }
+
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closePlayable();
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('open')) closePlayable();
+        if (videoModal.classList.contains('open')) closeVideo();
+      }
     });
   </script>
 </body>
