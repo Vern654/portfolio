@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mikhail Olkhin — Playable Ads Developer &amp; 2D/3D Technical Artist</title>
+  <title>Mikhail Olkhin — Senior Motion &amp; Video Designer (2D / 3D / AI)</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -76,6 +76,27 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 4px;
+    }
+    .projects-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .projects-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .project-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(79, 156, 255, 0.1);
+      border: 1px solid rgba(79, 156, 255, 0.25);
+      color: #cfe3ff;
     }
     .btn {
       display: inline-flex;
@@ -420,14 +441,22 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow"><span class="dot"></span> Open for Playable Ads &amp; Technical Art Roles</div>
+      <div class="eyebrow"><span class="dot"></span> Open for Motion &amp; Video Designer Roles</div>
       <h1>Mikhail Olkhin</h1>
       <p class="subtitle">
-        <strong>Playable Ads Developer &amp; 2D/3D Technical Artist</strong> with <strong>8 years at MY.GAMES</strong> in mobile marketing &amp; motion design (2D, 3D, AI video creatives). I build lightweight, high-converting single-file HTML5 playables (&lt; 5&nbsp;MB, 100% offline, Portrait &amp; Landscape) combining Blender, Cocos Creator, PixiJS/Spine, and AI-assisted agentic workflows.
+        <strong>Senior Motion &amp; Video Designer</strong> with <strong>8 years of experience at MY.GAMES</strong> creating high-converting 2D, 3D, and AI video creatives for top-grossing mobile games. Specialized in <strong>character animation, UI animation, 2D/3D motion</strong>, and AI-driven production using <strong>After Effects, Spine, Blender, Unreal Engine, Seedance, and Nano Banana</strong>.
       </p>
+      <div class="projects-row">
+        <span class="projects-label">Key Projects:</span>
+        <span class="project-pill">Global City</span>
+        <span class="project-pill">Rush Royale</span>
+        <span class="project-pill">Grand Hotel Mania</span>
+        <span class="project-pill">Zero City</span>
+        <span class="project-pill">Hustle Castle</span>
+      </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Pm1Jp1ZiR121eILu3x6WzhqLnQT7DOiX" target="_blank" rel="noopener">
-          ▶ 2D / 3D / AI Motion Showreel
+          ▶ Full Motion Showreel (Google Drive)
         </a>
         <a class="btn btn-accent" href="https://t.me/Verndesign" target="_blank" rel="noopener">
           ✈ Telegram: @Verndesign
@@ -442,8 +471,135 @@
     </header>
 
     <div class="section-title">
+      <h2>2D / 3D / AI Motion &amp; UA Video Creatives</h2>
+      <span>Click any creative to watch · Character &amp; UI animation, 2D/3D &amp; AI video</span>
+    </div>
+
+    <div class="video-grid">
+      <article class="video-card featured" onclick="openVideo('Rush Royale — Featured UA Creative', 'videos/RR.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_RR.webp" alt="Rush Royale Featured Video Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Featured · 0:14</span>
+        </div>
+        <div class="video-meta">
+          <h3>Rush Royale — Featured Creative</h3>
+          <p>Standalone UA motion creative (1:1 Square)</p>
+        </div>
+      </article>
+
+      <article class="video-card featured" onclick="openVideo('FI Island Merge — UA Creative', 'videos/FI_Island_Merge.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_FI_Island.webp" alt="FI Island Merge UA Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Featured · 0:34</span>
+        </div>
+        <div class="video-meta">
+          <h3>FI Island Merge — UA Creative</h3>
+          <p>Mobile UA motion creative (1:1 Square)</p>
+        </div>
+      </article>
+
+      <article class="video-card featured" onclick="openVideo('3D Video Creatives — Showreel', 'videos/GC_3D_Reel.mp4?v=2')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_3D_Reel.webp" alt="3D Video Creatives Showreel" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">3D Creatives · 0:44</span>
+        </div>
+        <div class="video-meta">
+          <h3>3D Video Creatives — Showreel</h3>
+          <p>3D UA video compilation (Blender / Unreal / 3D motion &amp; rendering)</p>
+        </div>
+      </article>
+
+      <article class="video-card featured" onclick="openVideo('FT — AI Video Creative', 'videos/FT_AI_Ginny.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_FT_AI.webp" alt="FT AI Video Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">AI Video · 0:28</span>
+        </div>
+        <div class="video-meta">
+          <h3>FT — AI Video Creative</h3>
+          <p>Generative AI mobile UA creative (Seedance / Nano Banana)</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('Age of Magic — UA Creative', 'videos/AgeOfMagic.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_AgeOfMagic.webp" alt="Age of Magic UA Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Creative · 0:31</span>
+        </div>
+        <div class="video-meta">
+          <h3>Age of Magic — UA Creative</h3>
+          <p>Mobile UA motion creative (1:1 Square)</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('FT Royal Match — UA Creative', 'videos/FT_Royal_Match.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_FT_Royal.webp" alt="FT Royal Match UA Creative" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Creative · 0:29</span>
+        </div>
+        <div class="video-meta">
+          <h3>FT Royal Match — UA Creative</h3>
+          <p>Mobile UA motion creative (1:1 Square)</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('Grand Hotel Mania — Project Video Compilation', 'videos/GHM.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_GHM.webp" alt="Grand Hotel Mania Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:39</span>
+        </div>
+        <div class="video-meta">
+          <h3>Grand Hotel Mania — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('Global City — Project Video Compilation', 'videos/GC.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_GC.webp" alt="Global City Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:55</span>
+        </div>
+        <div class="video-meta">
+          <h3>Global City — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('FT — Project Video Compilation', 'videos/FT.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_FT.webp" alt="FT Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 1:04</span>
+        </div>
+        <div class="video-meta">
+          <h3>FT — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+
+      <article class="video-card" onclick="openVideo('Zero City — Project Video Compilation', 'videos/ZC.mp4')">
+        <div class="thumb-wrap">
+          <img src="thumbs/vid_ZC.webp" alt="Zero City Video Compilation" loading="lazy" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+          <span class="size-pill">Reel · 0:50</span>
+        </div>
+        <div class="video-meta">
+          <h3>Zero City — Video Compilation</h3>
+          <p>Collection of UA video creatives for the project</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">
       <h2>Interactive HTML5 Playable Ads</h2>
-      <span>Click any card to test live in Portrait (9:16) &amp; Landscape (16:9)</span>
+      <span>Bonus interactive skill · Test live in Portrait (9:16) &amp; Landscape (16:9)</span>
     </div>
 
     <div class="grid">
@@ -503,158 +659,31 @@
     </div>
 
     <div class="section-title">
-      <h2>2D / 3D / AI Motion &amp; UA Video Creatives</h2>
-      <span>Featured standalone creative + project video compilations</span>
-    </div>
-
-    <div class="video-grid">
-      <article class="video-card featured" onclick="openVideo('RR — Featured UA Creative', 'videos/RR.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_RR.webp" alt="RR Featured Video Creative" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Featured · 0:14</span>
-        </div>
-        <div class="video-meta">
-          <h3>RR — Featured Creative</h3>
-          <p>Standalone UA motion creative (1:1 Square)</p>
-        </div>
-      </article>
-
-      <article class="video-card featured" onclick="openVideo('FI Island Merge — UA Creative', 'videos/FI_Island_Merge.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_FI_Island.webp" alt="FI Island Merge UA Creative" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Featured · 0:34</span>
-        </div>
-        <div class="video-meta">
-          <h3>FI Island Merge — UA Creative</h3>
-          <p>Mobile UA motion creative (1:1 Square)</p>
-        </div>
-      </article>
-
-      <article class="video-card featured" onclick="openVideo('3D Video Creatives — Showreel', 'videos/GC_3D_Reel.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_3D_Reel.webp" alt="3D Video Creatives Showreel" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">3D Creatives · 0:42</span>
-        </div>
-        <div class="video-meta">
-          <h3>3D Video Creatives — Showreel</h3>
-          <p>3D UA videos compilation (Blender / 3D motion &amp; rendering)</p>
-        </div>
-      </article>
-
-      <article class="video-card featured" onclick="openVideo('FT — AI Video Creative', 'videos/FT_AI_Ginny.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_FT_AI.webp" alt="FT AI Video Creative" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">AI Video · 0:28</span>
-        </div>
-        <div class="video-meta">
-          <h3>FT — AI Video Creative</h3>
-          <p>Generative AI-powered mobile UA video creative</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('Age of Magic — UA Creative', 'videos/AgeOfMagic.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_AgeOfMagic.webp" alt="Age of Magic UA Creative" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Creative · 0:31</span>
-        </div>
-        <div class="video-meta">
-          <h3>Age of Magic — UA Creative</h3>
-          <p>Mobile UA motion creative (1:1 Square)</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('FT Royal Match — UA Creative', 'videos/FT_Royal_Match.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_FT_Royal.webp" alt="FT Royal Match UA Creative" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Creative · 0:29</span>
-        </div>
-        <div class="video-meta">
-          <h3>FT Royal Match — UA Creative</h3>
-          <p>Mobile UA motion creative (1:1 Square)</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('GHM — Project Video Compilation', 'videos/GHM.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_GHM.webp" alt="GHM Video Compilation" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Reel · 1:39</span>
-        </div>
-        <div class="video-meta">
-          <h3>GHM — Video Compilation</h3>
-          <p>Collection of UA video creatives for the project</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('GC — Project Video Compilation', 'videos/GC.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_GC.webp" alt="GC Video Compilation" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Reel · 1:55</span>
-        </div>
-        <div class="video-meta">
-          <h3>GC — Video Compilation</h3>
-          <p>Collection of UA video creatives for the project</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('FT — Project Video Compilation', 'videos/FT.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_FT.webp" alt="FT Video Compilation" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Reel · 1:04</span>
-        </div>
-        <div class="video-meta">
-          <h3>FT — Video Compilation</h3>
-          <p>Collection of UA video creatives for the project</p>
-        </div>
-      </article>
-
-      <article class="video-card" onclick="openVideo('ZC — Project Video Compilation', 'videos/ZC.mp4')">
-        <div class="thumb-wrap">
-          <img src="thumbs/vid_ZC.webp" alt="ZC Video Compilation" loading="lazy" />
-          <div class="play-overlay"><div class="play-circle">▶</div></div>
-          <span class="size-pill">Reel · 0:50</span>
-        </div>
-        <div class="video-meta">
-          <h3>ZC — Video Compilation</h3>
-          <p>Collection of UA video creatives for the project</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="section-title">
       <h2>Core Stack &amp; Workflow</h2>
-      <span>Technical Art + Playable Engineering + AI Pipelines</span>
+      <span>2D / 3D Motion · Character &amp; UI Animation · AI Video · Playables</span>
     </div>
 
     <div class="skills-grid">
       <div class="skill-box">
-        <h4>3D &amp; 2D Technical Art</h4>
-        <p>Blender (cleanup, decimation, Cycles AO/lighting baking, pivots, GLB), Photoshop, After Effects, Spine 2D, UI &amp; VFX polish.</p>
+        <h4>2D Motion, Character &amp; UI Animation</h4>
+        <p>After Effects, Spine 2D, character rigging &amp; animation, UI/HUD motion, VFX polish, kinetic typography, and high-retention pacing for mobile UA.</p>
       </div>
       <div class="skill-box">
-        <h4>Playable Engineering</h4>
-        <p>HTML5, TypeScript / JavaScript, Cocos Creator, PixiJS, Node.js bundlers, single-file &lt;5&nbsp;MB optimization, WebP &amp; gzip VFS.</p>
+        <h4>3D Motion &amp; Real-Time Rendering</h4>
+        <p>Blender (scene setup, animation, lighting, shading, Cycles/Eevee), Unreal Engine (cinematics, Sequencer, lighting), and 2D/3D compositing.</p>
       </div>
       <div class="skill-box">
-        <h4>Ad Networks &amp; UA Sense</h4>
-        <p>8 years at MY.GAMES producing mobile UA creatives. Moloco, Meta, AppLovin, Mintegral compliance, responsive Portrait/Landscape HUD, first-3s hooks.</p>
+        <h4>AI Video &amp; Image Pipelines</h4>
+        <p>Generative video and visual production with Seedance and Nano Banana — rapid concepting, storytelling, character consistency, and creative scaling.</p>
       </div>
       <div class="skill-box">
-        <h4>AI &amp; Agentic Pipelines</h4>
-        <p>Rapid prototyping with AI coding agents, MCP editor automation, Blender Python scripts, and generative 2D/3D/video AI workflows.</p>
+        <h4>8 Years at MY.GAMES &amp; Playable Ads</h4>
+        <p>Shipped UA creatives for Global City, Rush Royale, Grand Hotel Mania, Zero City, and Hustle Castle — plus full-cycle HTML5 Playables (Cocos Creator, PixiJS, Spine).</p>
       </div>
     </div>
 
     <footer>
-      <div>© Mikhail Olkhin · Playable Ads &amp; Technical Art Portfolio</div>
+      <div>© Mikhail Olkhin · Senior Motion &amp; Video Designer Portfolio</div>
       <div>
         <a href="mailto:vern654@gmail.com">vern654@gmail.com</a> ·
         <a href="https://t.me/Verndesign" target="_blank" rel="noopener">@Verndesign</a> ·
