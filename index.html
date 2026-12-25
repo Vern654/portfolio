@@ -326,7 +326,7 @@
     .hero-wave svg { width: 100%; height: 90px; display: block; }
 
     /* ============ BANDS ============ */
-    .band { position: relative; padding: 30px 0 120px; overflow: hidden; }
+    .band { position: relative; padding: 30px 0 120px; overflow: hidden; scroll-margin-top: 64px; }
     .band::before {
       content: ""; position: absolute; left: 50%; top: -40%; width: 2400px; height: 2400px; transform: translateX(-50%);
       background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.09) 0deg 8deg, transparent 8deg 16deg);
@@ -396,6 +396,53 @@
     .vmeta { padding: 14px 18px 16px; }
     .vmeta h3 { font-family: var(--ui-font); font-weight: 800; font-size: 18px; line-height: 1.2; }
     .vmeta p { font-size: 14px; font-weight: 700; color: #5a6290; margin-top: 4px; }
+
+    /* Expandable extra creatives (cards 7-12) */
+    .vcard-more { display: none; }
+    .grid-v.expanded .vcard-more {
+      display: block;
+      animation: popCard .26s cubic-bezier(.2, .9, .3, 1) both;
+    }
+    @keyframes popCard {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .more-wrap { margin-top: 30px; display: flex; justify-content: center; }
+    .more-dock {
+      display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+      background: linear-gradient(180deg, #1f2b75 0%, #151d52 100%);
+      border: 3.5px solid var(--ink); border-radius: 22px;
+      padding: 10px 12px 10px 18px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 7px 0 var(--ink);
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .more-dock:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.24), 0 9px 0 var(--ink); }
+    .more-thumbs { display: flex; align-items: center; padding-left: 8px; }
+    .more-thumbs img {
+      width: 44px; height: 44px; border-radius: 11px; object-fit: cover;
+      border: 2.5px solid #fff; background: #0d1030;
+      margin-left: -10px; box-shadow: 0 3px 6px rgba(0,0,0,.45);
+    }
+    .more-thumbs img:first-child { margin-left: -8px; }
+    .more-count {
+      width: 44px; height: 44px; border-radius: 11px; margin-left: -10px;
+      display: grid; place-items: center;
+      font-family: var(--ui-font); font-weight: 900; font-size: 14px;
+      background: linear-gradient(180deg, #ffe66d, #ffa400); color: var(--ink);
+      border: 2.5px solid var(--ink); box-shadow: 0 3px 6px rgba(0,0,0,.45);
+    }
+    .more-info { text-align: left; }
+    .more-info strong {
+      display: block; font-family: var(--ui-font); font-weight: 800; font-size: 15px;
+      color: #ffe14d; line-height: 1.2; text-shadow: 0 2px 0 rgba(0,0,0,.45);
+    }
+    .more-info span {
+      display: block; font-size: 13px; font-weight: 800; color: #dbeafe; margin-top: 2px;
+    }
+    .more-dock.expanded { padding: 8px 10px; background: rgba(21, 29, 82, 0.72); }
+    .more-dock.expanded .more-thumbs,
+    .more-dock.expanded .more-info { display: none; }
 
     .grid-p { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
     .pcard { background: #fff8e8; border: 4px solid var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 8px 0 var(--ink); display: flex; flex-direction: column; }
@@ -552,6 +599,9 @@
       .reel-zone { width: 100%; max-width: 100%; }
       .reel-frame { padding: 8px; border-radius: 20px; }
       .grid-v, .grid-p { grid-template-columns: 1fr; }
+      .more-dock { width: 100%; padding: 12px; gap: 10px; flex-direction: column; text-align: center; }
+      .more-info { text-align: center; }
+      .more-dock .btn { width: 100%; }
       .tools-grid { grid-template-columns: 1fr; }
       .reel-list { grid-template-columns: 1fr; }
     }
@@ -678,7 +728,7 @@
     </div>
   </section>
 
-  <!-- ===== VIDEOS (12 CARDS: 4 x 3) ===== -->
+  <!-- ===== VIDEOS (6 VISIBLE + 6 EXPANDABLE) ===== -->
   <section id="videos" class="band band-a">
     <div class="wrap">
       <div class="band-title">
@@ -686,7 +736,7 @@
         <p data-i18n="sec_videos_sub">2D / 3D / AI-моушн · Персонажная и UI-анимация · UA-ролики для топовых мобильных игр</p>
       </div>
 
-      <div class="grid-v">
+      <div id="videoGrid" class="grid-v">
         <!-- 1 -->
         <article class="vcard" onclick="openCardVideo(this, 'videos/RR.mp4')" data-ru="Rush Royale — UA-креатив" data-en="Rush Royale — UA Creative">
           <div class="vthumb"><img src="thumbs/vid_RR.webp" alt="Rush Royale" loading="lazy" /><span class="badge top" data-i18n="badge_top">★ ХИТ</span><div class="vplay">▶</div><span class="dur">0:14</span></div>
@@ -718,35 +768,52 @@
           <div class="vmeta"><h3>Global City — Railway Update</h3><p data-i18n="sub_gc_rail">3D-ролик и UI-анимация · 1:1</p></div>
         </article>
         <!-- 7 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/AgeOfMagic.mp4')" data-ru="Age of Magic — UA-креатив" data-en="Age of Magic — UA Creative">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/AgeOfMagic.mp4')" data-ru="Age of Magic — UA-креатив" data-en="Age of Magic — UA Creative">
           <div class="vthumb"><img src="thumbs/vid_AgeOfMagic.webp" alt="Age of Magic" loading="lazy" /><div class="vplay">▶</div><span class="dur">0:31</span></div>
           <div class="vmeta"><h3>Age of Magic</h3><p data-i18n="sub_ua_11">UA моушн-креатив · 1:1</p></div>
         </article>
         <!-- 8 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/FT_Royal_Match.mp4')" data-ru="FT Royal Match — UA-креатив" data-en="FT Royal Match — UA Creative">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/FT_Royal_Match.mp4')" data-ru="FT Royal Match — UA-креатив" data-en="FT Royal Match — UA Creative">
           <div class="vthumb"><img src="thumbs/vid_FT_Royal.webp" alt="FT Royal Match" loading="lazy" /><div class="vplay">▶</div><span class="dur">0:29</span></div>
           <div class="vmeta"><h3>FT Royal Match</h3><p data-i18n="sub_ua_11">UA моушн-креатив · 1:1</p></div>
         </article>
         <!-- 9 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/GHM.mp4')" data-ru="Grand Hotel Mania — Подборка" data-en="Grand Hotel Mania — Compilation">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/GHM.mp4')" data-ru="Grand Hotel Mania — Подборка" data-en="Grand Hotel Mania — Compilation">
           <div class="vthumb"><img src="thumbs/vid_GHM.webp" alt="Grand Hotel Mania" loading="lazy" /><span class="badge">REEL</span><div class="vplay">▶</div><span class="dur">1:39</span></div>
           <div class="vmeta"><h3>Grand Hotel Mania</h3><p data-i18n="sub_comp">Подборка креативов проекта</p></div>
         </article>
         <!-- 10 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/GC.mp4')" data-ru="Global City — Подборка" data-en="Global City — Compilation">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/GC.mp4')" data-ru="Global City — Подборка" data-en="Global City — Compilation">
           <div class="vthumb"><img src="thumbs/vid_GC.webp" alt="Global City" loading="lazy" /><span class="badge">REEL</span><div class="vplay">▶</div><span class="dur">1:55</span></div>
           <div class="vmeta"><h3>Global City</h3><p data-i18n="sub_comp">Подборка креативов проекта</p></div>
         </article>
         <!-- 11 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/FT.mp4')" data-ru="FT — Подборка" data-en="FT — Compilation">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/FT.mp4')" data-ru="FT — Подборка" data-en="FT — Compilation">
           <div class="vthumb"><img src="thumbs/vid_FT.webp" alt="FT" loading="lazy" /><span class="badge">REEL</span><div class="vplay">▶</div><span class="dur">1:04</span></div>
           <div class="vmeta"><h3>FT</h3><p data-i18n="sub_comp">Подборка креативов проекта</p></div>
         </article>
         <!-- 12 -->
-        <article class="vcard" onclick="openCardVideo(this, 'videos/ZC.mp4')" data-ru="Zero City — Подборка" data-en="Zero City — Compilation">
+        <article class="vcard vcard-more" onclick="openCardVideo(this, 'videos/ZC.mp4')" data-ru="Zero City — Подборка" data-en="Zero City — Compilation">
           <div class="vthumb"><img src="thumbs/vid_ZC.webp" alt="Zero City" loading="lazy" /><span class="badge">REEL</span><div class="vplay">▶</div><span class="dur">0:50</span></div>
           <div class="vmeta"><h3>Zero City</h3><p data-i18n="sub_comp">Подборка креативов проекта</p></div>
         </article>
+      </div>
+
+      <div class="more-wrap">
+        <div id="moreVideosDock" class="more-dock" onclick="toggleMoreVideos(event)">
+          <div class="more-thumbs" aria-hidden="true">
+            <img src="thumbs/vid_AgeOfMagic.webp" alt="" loading="lazy" />
+            <img src="thumbs/vid_FT_Royal.webp" alt="" loading="lazy" />
+            <img src="thumbs/vid_GHM.webp" alt="" loading="lazy" />
+            <img src="thumbs/vid_GC.webp" alt="" loading="lazy" />
+            <div class="more-count">+6</div>
+          </div>
+          <div class="more-info">
+            <strong data-i18n="more_videos_title">Ещё 6 роликов и подборки по проектам</strong>
+            <span data-i18n="more_videos_sub">Age of Magic · Royal Match · GHM · Global City · Zero City</span>
+          </div>
+          <button type="button" id="toggleVideosBtn" class="btn btn-orange" onclick="toggleMoreVideos(event)">▼ Показать ещё 6</button>
+        </div>
       </div>
     </div>
     <div class="band-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path style="fill: var(--band-b)" d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,32 L1440,70 L0,70 Z"/></svg></div>
@@ -922,7 +989,7 @@
     <div class="foot-in">
       <div class="foot-cta">
         <h3 data-i18n="foot_title">ГОТОВ К НОВОМУ ПРОЕКТУ!</h3>
-        <p data-i18n="foot_sub">Открыт к предложениям на позицию Senior Motion Designer в игровых студиях.</p>
+        <p data-i18n="foot_sub">Открыт к предложениям на позицию 2D/3D Motion Designer в игровых студиях.</p>
         <div class="foot-btns">
           <a class="btn btn-blue" href="https://t.me/Verndesign" target="_blank" rel="noopener">✈ @Verndesign</a>
           <a class="btn btn-orange" href="mailto:vern654@gmail.com">✉ vern654@gmail.com</a>
@@ -930,7 +997,7 @@
       </div>
       <img class="foot-mascot" src="assets/char_mascot.webp" alt="" />
     </div>
-    <div class="copy" data-i18n="copy">© Михаил Ольхин · Senior Motion Designer</div>
+    <div class="copy" data-i18n="copy">© Михаил Ольхин · 2D/3D Motion Designer</div>
   </footer>
 
   <!-- Playable modal -->
@@ -1002,6 +1069,10 @@
         sub_ghm_fc: 'Персонажная анимация · 1:1',
         sub_gc_rail: '3D-ролик и UI-анимация · 1:1',
         sub_comp: 'Подборка креативов проекта',
+        more_videos_title: 'Ещё 6 роликов и подборки по проектам',
+        more_videos_sub: 'Age of Magic · Royal Match · GHM · Global City · Zero City',
+        btn_more_videos: '▼ Показать ещё 6',
+        btn_less_videos: '▲ Свернуть доп. ролики',
         sec_playables: 'PLAYABLE ADS',
         sec_playables_sub: 'Дополнительный навык · Можно поиграть прямо здесь в портретном или альбомном режиме',
         pl_tree_title: 'Tree Harvest — 3D Playable',
@@ -1032,14 +1103,14 @@
         tl_nb: 'AI-графика и ассеты',
         titles_label: '⭐ Ключевые проекты',
         foot_title: 'ГОТОВ К НОВОМУ ПРОЕКТУ!',
-        foot_sub: 'Открыт к предложениям на позицию Senior Motion Designer в игровых студиях.',
-        copy: '© Михаил Ольхин · Senior Motion Designer',
+        foot_sub: 'Открыт к предложениям на позицию 2D/3D Motion Designer в игровых студиях.',
+        copy: '© Михаил Ольхин · 2D/3D Motion Designer',
         modal_full: '↗ На весь экран',
         modal_open: '↗ Открыть',
         modal_close: '✕ Закрыть'
       },
       en: {
-        page_title: 'Mikhail Olkhin — Senior Game Motion Designer',
+        page_title: 'Mikhail Olkhin — 2D/3D Game Motion Designer',
         hud_name: 'Mikhail Olkhin',
         hud_sub: '8 years at MY.GAMES',
         nav_videos: 'Video Creatives',
@@ -1064,6 +1135,10 @@
         sub_ghm_fc: 'Character animation · 1:1',
         sub_gc_rail: '3D scene & UI motion · 1:1',
         sub_comp: 'Project compilation',
+        more_videos_title: '6 more videos & project compilations',
+        more_videos_sub: 'Age of Magic · Royal Match · GHM · Global City · Zero City',
+        btn_more_videos: '▼ Show 6 More',
+        btn_less_videos: '▲ Show Fewer Videos',
         sec_playables: 'PLAYABLE ADS',
         sec_playables_sub: 'Bonus skill · Play live right here in Portrait or Landscape',
         pl_tree_title: 'Tree Harvest — 3D Playable',
@@ -1094,8 +1169,8 @@
         tl_nb: 'AI Art & Assets',
         titles_label: '⭐ Key Titles',
         foot_title: 'READY FOR THE NEXT LEVEL!',
-        foot_sub: 'Open to Senior Motion Designer roles in game studios.',
-        copy: '© Mikhail Olkhin · Senior Motion Designer',
+        foot_sub: 'Open to 2D/3D Motion Designer roles in game studios.',
+        copy: '© Mikhail Olkhin · 2D/3D Motion Designer',
         modal_full: '↗ Fullscreen',
         modal_open: '↗ Open',
         modal_close: '✕ Close'
@@ -1132,6 +1207,29 @@
         if (CIS_ZONES.indexOf(tz) !== -1) return 'ru';
       } catch (e) {}
       return 'en';
+    }
+
+    var videosExpanded = false;
+
+    function updateMoreVideosBtn() {
+      var btn = document.getElementById('toggleVideosBtn');
+      var dock = document.getElementById('moreVideosDock');
+      var grid = document.getElementById('videoGrid');
+      if (!btn || !dock || !grid) return;
+      var dict = I18N[currentLang] || I18N.ru;
+      grid.classList.toggle('expanded', videosExpanded);
+      dock.classList.toggle('expanded', videosExpanded);
+      btn.textContent = videosExpanded ? dict.btn_less_videos : dict.btn_more_videos;
+    }
+
+    function toggleMoreVideos(e) {
+      if (e) e.stopPropagation();
+      videosExpanded = !videosExpanded;
+      updateMoreVideosBtn();
+      if (!videosExpanded) {
+        var sec = document.getElementById('videos');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function updateMuteBtn() {
@@ -1173,6 +1271,7 @@
         b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
       });
       updateMuteBtn();
+      updateMoreVideosBtn();
     }
 
     /* Hero Showreel Playlist Logic */
